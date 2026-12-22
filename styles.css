@@ -54,11 +54,10 @@ h1 span { color: var(--accent); }
 .pill:hover { color: var(--bg); transform: translateY(-2px); }
 .icons { display: flex; gap: .6rem; }
 .circle { width: 46px; border: 1px solid var(--line); }
-.circle:hover, .drawing:hover .circle { color: var(--fg); border-color: var(--faint); transform: translateY(-2px); }
+.circle:hover { color: var(--fg); border-color: var(--faint); transform: translateY(-2px); }
 
 .drawing { position: relative; width: 100%; min-width: 0; }
 .drawing canvas { width: 100%; height: auto; aspect-ratio: 1; color: var(--accent); }
-.drawing .circle { position: absolute; right: 0; bottom: 1%; width: 42px; height: 42px; background: var(--bg); color: var(--muted); }
 
 section { display: grid; grid-template-columns: 29% minmax(0, 1fr); padding: 3.600rem 0 4.500rem; border-top: 1px solid var(--line); }
 section p { color: var(--muted); letter-spacing: -.01em; text-wrap: pretty; }

@@ -2,11 +2,25 @@
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* The header art is a live 3D render (scene.js). Devices without 3D graphics
+     get the line drawings below instead. */
+
   /* Line drawings: families of closed curves built from the two outlines a
      mobile developer sees all day, the app icon and the phone. */
   const button = document.querySelector('.drawing');
-  const canvas = button.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
+  const SCENES = 4; // phone, globe, robot, AI chip
+  let canvas = button.querySelector('canvas'), ctx = null;
+  const useLines = () => {
+    scene = null;
+    const plain = canvas.cloneNode();
+    canvas.replaceWith(plain);
+    canvas = plain;
+    canvas.width = canvas.height = 1100;
+    ctx = canvas.getContext('2d');
+    from = index = 0;
+    button.setAttribute('aria-label', 'Change artwork, 1 of 3');
+  };
+  let scene = window.makeScene ? window.makeScene(canvas, () => { canvas.classList.add('ready'); draw(); }, () => { useLines(); draw(); }) : null;
   const CURVES = 120, POINTS = 72, TAU = Math.PI * 2;
 
   const superellipse = (t, n) => {
@@ -42,7 +56,18 @@
 
   let index = 0, from = 0, morph = 1, angle = .5, last = 0, frame = 0, visible = true, color = '';
 
+  // 3D state: clock, pointer tilt, and a resolution that drops if frames run slow
+  const HOLD = 8;
+  const ages = [3, 3, 3, 3];
+  let held = 0, slow = 0, quality = 1.9;
+  const aim = [0, 0], tilt = [0, 0];
+  const render = () => {
+    const size = Math.round(Math.min(canvas.clientWidth * Math.min(devicePixelRatio || 1, quality), 900));
+    if (size) scene.draw({ size, ages, from, to: index, mix: morph * morph * (3 - 2 * morph), tilt, dark: root.dataset.theme === 'dark' });
+  };
+
   const draw = () => {
+    if (scene) return render();
     const size = canvas.width, half = size / 2, scale = size * .4;
     const e = 1 - (1 - morph) ** 3, A = shapes[from], B = shapes[index];
     const tx = tilts[from][0] + (tilts[index][0] - tilts[from][0]) * e;
@@ -70,11 +95,30 @@
     ctx.stroke();
   };
 
+  const next = () => {
+    from = index;
+    index = (index + 1) % (scene ? SCENES : shapes.length);
+    if (scene) { ages[index] = still.matches ? 4 : 0; }
+    morph = still.matches ? 1 : 0;
+    held = 0;
+    button.setAttribute('aria-label', `Change artwork, ${index + 1} of ${scene ? SCENES : shapes.length}`);
+    if (still.matches) draw();
+  };
+
   const tick = now => {
-    const dt = Math.min((now - last) / 1000, .05);
+    const dt = Math.max(0, Math.min((now - last) / 1000, .05));
     last = now;
     angle += dt * .22;
-    morph = Math.min(1, morph + dt / .9);
+    morph = Math.min(1, morph + dt / (scene ? 2 : .9));
+    if (scene) {
+      ages[index] += dt;
+      if (morph < 1) ages[from] += dt;
+      held += dt;
+      if (held > HOLD) next();
+      for (const i of [0, 1]) tilt[i] += (aim[i] - tilt[i]) * Math.min(1, dt * 4);
+      slow = dt > .03 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 20 && quality > .6) { quality *= .75; slow = 0; }
+    }
     draw();
     frame = requestAnimationFrame(tick);
   };
@@ -85,14 +129,17 @@
   };
   const recolor = () => { color = getComputedStyle(root).getPropertyValue('--accent').trim(); draw(); };
 
-  button.addEventListener('click', () => {
-    from = index;
-    index = (index + 1) % shapes.length;
-    morph = still.matches ? 1 : 0;
-    button.setAttribute('aria-label', `Change line drawing, ${index + 1} of ${shapes.length}`);
-    if (still.matches) draw();
-  });
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
+  button.addEventListener('click', () => { if (morph === 1) next(); });
+  if (scene) {
+    button.addEventListener('pointermove', e => {
+      const box = canvas.getBoundingClientRect();
+      aim[0] = ((e.clientX - box.left) / box.width - .5) * -.9;
+      aim[1] = ((e.clientY - box.top) / box.height - .5) * -.7;
+    });
+    button.addEventListener('pointerleave', () => { aim[0] = aim[1] = 0; });
+    addEventListener('resize', () => { if (still.matches) draw(); });
+  }
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(button);
   still.addEventListener('change', sync);
 
   document.querySelector('.theme').addEventListener('click', () => {
@@ -101,6 +148,7 @@
     recolor();
   });
 
+  if (!scene) useLines();
   recolor();
   sync();
 })();
