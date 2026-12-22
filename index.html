@@ -20,6 +20,8 @@
 </head>
 <body id="top">
 <svg hidden>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><g stroke-width="1.2" stroke-linejoin="round"><path fill="#4285f4" stroke="#4285f4" d="M3.500 2.800V21.200L12.700 12Z"/><path fill="#ea4335" stroke="#ea4335" d="M3.900 2.300 16.200 8.700 13 11.700Z"/><path fill="#34a853" stroke="#34a853" d="M3.900 21.700 16.200 15.300 13 12.300Z"/><path fill="#fbbc04" stroke="#fbbc04" d="M16.600 9 21.600 12 16.600 15 13.500 12Z"/></g></symbol>
   <symbol id="i-out" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></symbol>
 </svg>
 
@@ -71,8 +73,7 @@
   <section id="work">
     <div class="heading">
       <h2>Work</h2>
-      <!-- RESUME: replace this span with <a href="resume.pdf">Resume</a> -->
-      <span class="pending">Resume coming soon</span>
+      <!-- RESUME: add <a href="resume.pdf">Resume</a> here -->
     </div>
     <div>
       <div class="job">
@@ -86,7 +87,7 @@
         <li>Act as a primary technical contact for clients, turning business needs into technical solutions.</li>
       </ul>
 
-      <h3 class="sub">Client apps, as iOS lead</h3>
+      <h3 class="sub">Client Apps Delivered as a Tech Lead</h3>
       <ul class="apps">
         <li><h4><a href="https://apps.apple.com/us/app/examworks/id1437126109">ExamWorks <svg><use href="#i-out"/></svg></a></h4>
           <p>Case management, medical records and dictation for 2,000+ physicians and medical consultants.</p><span>Swift, UIKit, AVFoundation</span></li>
@@ -96,7 +97,7 @@
           <p>Medical reviewers read records and accept or reject cases from their phone.</p><span>SwiftUI, Clean Architecture</span></li>
         <!-- IIL HOME: add App Store link here -->
         <li><h4>IIL Home</h4>
-          <p>Employee services for Indian Immunologicals, including SAP purchase order and gate pass approvals. <em class="pending">App Store link coming soon.</em></p><span>iOS, SAP, REST APIs</span></li>
+          <p>Employee services for Indian Immunologicals, including SAP purchase order and gate pass approvals.</p><span>iOS, SAP, REST APIs</span></li>
         <li><h4><a href="https://apps.apple.com/us/app/aspire-lifestyles-concierge/id1494663065">Aspire Lifestyles <svg><use href="#i-out"/></svg></a></h4>
           <p>Connects premium customers with concierge staff for travel, dining and entertainment.</p><span>Swift, UIKit, Chat</span></li>
       </ul>
@@ -111,30 +112,41 @@
         <h3>CareerQora</h3>
         <p>An AI career companion. It maps your skills, matches you to jobs, reviews your resume and runs mock interviews. I built the native iOS app and its backend on my own.</p>
         <p class="stack">Full stack: native iOS, Python, FastAPI</p>
-        <!-- CAREERQORA: swap the TestFlight link for the App Store link once live -->
-        <div class="links"><a href="https://testflight.apple.com/join/HB2NJ8xE">Try the beta on TestFlight <svg><use href="#i-out"/></svg></a></div>
+        <!-- CAREERQORA: this is the TestFlight link; swap it for the App Store link once live -->
+        <div class="stores">
+          <a class="store" href="https://testflight.apple.com/join/HB2NJ8xE"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
+        </div>
       </article>
       <article>
         <img src="assets/vybe.svg" alt="" width="640" height="400">
         <h3>VYBE</h3>
         <p>A location-based community and discovery app for finding events nearby. I'm the only developer on both the app and its backend.</p>
         <p class="stack">Full stack: Flutter, Python, FastAPI, PostgreSQL</p>
-        <!-- VYBE: add store links here once released -->
-        <div class="links"><a href="https://github.com/Sivakumar-Saragadam/VYBE-Backend">Backend source <svg><use href="#i-out"/></svg></a><span class="pending">App Store coming soon</span><span class="pending">Google Play coming soon</span></div>
+        <!-- VYBE: not released, so these do nothing. To activate, change span to a and add href -->
+        <div class="stores">
+          <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></span>
+          <span class="store"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></span>
+        </div>
       </article>
       <article>
         <img src="assets/nexokit.svg" alt="" width="640" height="400">
         <h3>NexoKit</h3>
         <p>More than 13 everyday tools in one app, including EMI, GST and BMI calculators, currency and unit conversion, QR codes and weather.</p>
         <p class="stack">Flutter for iOS and Android, Riverpod</p>
-        <div class="links"><a href="https://apps.apple.com/in/app/nexokit/id6835963155">App Store <svg><use href="#i-out"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.nexokit.app">Google Play <svg><use href="#i-out"/></svg></a></div>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/in/app/nexokit/id6835963155"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.nexokit.app"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></a>
+        </div>
       </article>
       <article>
         <img src="assets/expense-tracker.svg" alt="" width="640" height="400">
         <h3>SK Expense Tracker</h3>
         <p>Income, expenses, budgets and reports across multiple accounts. There is no sign-in, and your data stays on your device.</p>
         <p class="stack">Flutter for iOS and Android, Riverpod</p>
-        <div class="links"><a href="https://apps.apple.com/in/app/sk-expense-tracker/id6836480767">App Store <svg><use href="#i-out"/></svg></a><a href="https://play.google.com/store/apps/details?id=com.sk.expensetracker">Google Play <svg><use href="#i-out"/></svg></a></div>
+        <div class="stores">
+          <a class="store" href="https://apps.apple.com/in/app/sk-expense-tracker/id6836480767"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sk.expensetracker"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></a>
+        </div>
       </article>
     </div>
   </section>
