@@ -26,17 +26,12 @@
 </svg>
 
 <nav class="nav wrap" aria-label="Main">
-  <a class="mark" href="#top" aria-label="Siva Kumar Saragadam, home">
-    <svg viewBox="0 0 70 45" aria-hidden="true">
-      <path pathLength="1" d="M30 8C24 3 11 5 12 14C13 22 27 20 26 30C25 40 9 41 5 33"/>
-      <path pathLength="1" d="M43 5C41 17 38 29 36 40"/>
-      <path pathLength="1" d="M64 6C55 14 47 21 40 24C49 25 54 33 63 39"/>
-    </svg>
-  </a>
   <a href="#work">Work</a>
   <a href="#projects">Projects</a>
   <a href="#expertise">Expertise</a>
   <a class="wide" href="#contact">Contact</a>
+  <!-- CV: add href="cv.pdf" and remove aria-disabled when the CV is ready -->
+  <a role="link" aria-disabled="true">CV</a>
   <span class="rule" aria-hidden="true"></span>
   <button class="theme" type="button" aria-label="Switch color theme">
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg>
@@ -47,21 +42,28 @@
 <main class="wrap">
   <header class="intro">
     <div>
-      <div class="identity"><img class="photo" src="assets/profile.jpg" alt="Siva Kumar Saragadam" width="48" height="48"><p class="who"><b>Tech Lead &amp; Full Stack Software Engineer</b><i aria-hidden="true">/</i><span>Hyderabad, India</span></p></div>
+      <div class="identity"><img class="photo" src="assets/profile.webp" alt="Siva Kumar Saragadam" width="120" height="120"><p class="who"><b>Tech Lead &amp; Full Stack Software Engineer</b><span>Hyderabad, India</span></p></div>
       <h1>Siva Kumar<br>Saragadam<span>.</span></h1>
-      <p class="lede">I lead a 10-member mobile team at <strong>Saven Tech</strong>, and I design and build my own products end to end, from the app to the API.</p>
+      <p class="lede">I'm a full stack developer who builds mobile apps and REST APIs. I design my own products end to end, from the first idea through development to delivery and deployment.</p>
       <dl class="sides">
         <div><dt>Frontend</dt><dd>iOS and Android, with Swift and Flutter</dd></div>
-        <div><dt>Backend</dt><dd>REST APIs, with Python and FastAPI</dd></div>
+        <div><dt>Backend</dt><dd>REST APIs, with Python</dd></div>
+        <div><dt>Database</dt><dd>PostgreSQL, with Supabase</dd></div>
       </dl>
       <div class="actions">
         <a class="pill" href="mailto:sk.saragadam@gmail.com">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg>
           sk.saragadam@gmail.com</a>
+        <div class="icons">
         <a class="circle" href="https://github.com/Sivakumar-Saragadam" aria-label="GitHub">
           <svg class="solid" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></svg></a>
         <a class="circle" href="https://linkedin.com/in/siva-kumar-saragadam-546902164" aria-label="LinkedIn">
           <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 2h-17A1.500 1.500 0 0 0 2 3.500v17A1.500 1.500 0 0 0 3.500 22h17a1.500 1.500 0 0 0 1.500-1.500v-17A1.500 1.500 0 0 0 20.500 2ZM8 19H5V9.500h3ZM6.500 8.200a1.750 1.750 0 1 1 0-3.500 1.750 1.750 0 0 1 0 3.500ZM19 19h-3v-4.700c0-1.200-.4-2-1.500-2-1.200 0-1.700.9-1.700 2V19h-3V9.500h2.900v1.300c.4-.7 1.300-1.500 2.800-1.500 2 0 3.500 1.300 3.500 4.100Z"/></svg></a>
+        <a class="circle" href="https://x.com/siva_thexcoder" aria-label="Twitter">
+          <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231Zm-1.161 17.520h1.833L7.084 4.126H5.117Z"/></svg></a>
+        <a class="circle" href="https://www.instagram.com/thexcoderr" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01"/></svg></a>
+        </div>
       </div>
     </div>
     <button class="drawing" type="button" aria-label="Change line drawing, 1 of 3">
@@ -73,7 +75,6 @@
   <section id="work">
     <div class="heading">
       <h2>Work</h2>
-      <!-- RESUME: add <a href="resume.pdf">Resume</a> here -->
     </div>
     <div>
       <div class="job">
@@ -89,17 +90,24 @@
 
       <h3 class="sub">Client Apps Delivered as a Tech Lead</h3>
       <ul class="apps">
-        <li><h4><a href="https://apps.apple.com/us/app/examworks/id1437126109">ExamWorks <svg><use href="#i-out"/></svg></a></h4>
+        <li><div><h4><a href="https://apps.apple.com/us/app/examworks/id1437126109">ExamWorks <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/examworks.png" alt="ExamWorks app logo" width="56" height="56"></div>
           <p>Case management, medical records and dictation for 2,000+ physicians and medical consultants.</p><span>Swift, UIKit, AVFoundation</span></li>
-        <li><h4><a href="https://apps.apple.com/us/app/mes-solutions/id1633378964">MES Solutions <svg><use href="#i-out"/></svg></a></h4>
+        <li><div><h4><a href="https://apps.apple.com/us/app/mes-solutions/id1633378964">MES Solutions <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/mes.png" alt="MES Solutions app logo" width="56" height="56"></div>
           <p>Secure tracking of independent medical exam cases, with biometric sign-in and in-app documents.</p><span>Swift, MVVM, Core Data</span></li>
-        <li><h4><a href="https://apps.apple.com/us/app/amrmobile/id961860847">AMR Mobile <svg><use href="#i-out"/></svg></a></h4>
+        <li><div><h4><a href="https://apps.apple.com/us/app/amrmobile/id961860847">AMR Mobile <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/amr.png" alt="AMR Mobile app logo" width="56" height="56"></div>
           <p>Medical reviewers read records and accept or reject cases from their phone.</p><span>SwiftUI, Clean Architecture</span></li>
-        <!-- IIL HOME: add App Store link here -->
-        <li><h4>IIL Home</h4>
+        <li><div><h4><a href="https://play.google.com/store/apps/details?id=com.mobile.iil&amp;hl=en_IN">IIL Home <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/iil.png" alt="IIL Home app logo" width="56" height="56"></div>
           <p>Employee services for Indian Immunologicals, including SAP purchase order and gate pass approvals.</p><span>iOS, SAP, REST APIs</span></li>
-        <li><h4><a href="https://apps.apple.com/us/app/aspire-lifestyles-concierge/id1494663065">Aspire Lifestyles <svg><use href="#i-out"/></svg></a></h4>
+        <li><div><h4><a href="https://apps.apple.com/us/app/aspire-lifestyles-concierge/id1494663065">Aspire Lifestyles <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/aspire.png" alt="Aspire Lifestyles app logo" width="56" height="56"></div>
           <p>Connects premium customers with concierge staff for travel, dining and entertainment.</p><span>Swift, UIKit, Chat</span></li>
+      </ul>
+
+      <div class="job past">
+        <div><h3>Dreamfly Aviations</h3><p>Customer Support Executive</p></div>
+        <div class="meta"><span>Sep 2016 – Jun 2018</span></div>
+      </div>
+      <ul class="points">
+        <li>Helped customers with their business and daily operational needs, and resolved their queries.</li>
       </ul>
     </div>
   </section>
@@ -108,44 +116,44 @@
     <div class="heading"><h2>Projects</h2><span class="pending">My own products</span></div>
     <div class="projects">
       <article>
-        <img src="assets/careerqora.svg" alt="" width="640" height="400">
+        <div class="cover cq"><img src="assets/apps/careerqora-logo.webp" alt="CareerQora app logo" width="400" height="400"></div>
         <h3>CareerQora</h3>
         <p>An AI career companion. It maps your skills, matches you to jobs, reviews your resume and runs mock interviews. I built the native iOS app and its backend on my own.</p>
-        <p class="stack">Full stack: native iOS, Python, FastAPI</p>
+        <p class="stack">Full stack: native iOS, Python, FastAPI, PostgreSQL</p>
         <!-- CAREERQORA: this is the TestFlight link; swap it for the App Store link once live -->
         <div class="stores">
-          <a class="store" href="https://testflight.apple.com/join/HB2NJ8xE"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
+          <a class="store" href="https://testflight.apple.com/join/HB2NJ8xE"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
         </div>
       </article>
       <article>
-        <img src="assets/vybe.svg" alt="" width="640" height="400">
+        <div class="cover vy"><img src="assets/apps/vybe.webp" alt="VYBE app logo" width="400" height="390"></div>
         <h3>VYBE</h3>
         <p>A location-based community and discovery app for finding events nearby. I'm the only developer on both the app and its backend.</p>
         <p class="stack">Full stack: Flutter, Python, FastAPI, PostgreSQL</p>
         <!-- VYBE: not released, so these do nothing. To activate, change span to a and add href -->
         <div class="stores">
-          <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></span>
-          <span class="store"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></span>
+          <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></span>
+          <span class="store"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></span>
         </div>
       </article>
       <article>
-        <img src="assets/nexokit.svg" alt="" width="640" height="400">
+        <div class="cover nk"><img src="assets/apps/nexokit-logo.webp" alt="NexoKit app logo" width="400" height="400"></div>
         <h3>NexoKit</h3>
         <p>More than 13 everyday tools in one app, including EMI, GST and BMI calculators, currency and unit conversion, QR codes and weather.</p>
         <p class="stack">Flutter for iOS and Android, Riverpod</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/in/app/nexokit/id6835963155"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.nexokit.app"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></a>
+          <a class="store" href="https://apps.apple.com/in/app/nexokit/id6835963155"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.nexokit.app"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a>
         </div>
       </article>
       <article>
-        <img src="assets/expense-tracker.svg" alt="" width="640" height="400">
+        <div class="cover sk"><img src="assets/apps/expense-logo.webp" alt="SK Expense Tracker app logo" width="400" height="400"></div>
         <h3>SK Expense Tracker</h3>
         <p>Income, expenses, budgets and reports across multiple accounts. There is no sign-in, and your data stays on your device.</p>
         <p class="stack">Flutter for iOS and Android, Riverpod</p>
         <div class="stores">
-          <a class="store" href="https://apps.apple.com/in/app/sk-expense-tracker/id6836480767"><svg aria-hidden="true"><use href="#i-apple"/></svg><span><small>Download on the</small> App Store</span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.sk.expensetracker"><svg aria-hidden="true"><use href="#i-play"/></svg><span><small>Get it on</small> Google Play</span></a>
+          <a class="store" href="https://apps.apple.com/in/app/sk-expense-tracker/id6836480767"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.sk.expensetracker"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a>
         </div>
       </article>
     </div>
@@ -159,27 +167,40 @@
         <div><h3>Cross-platform</h3><p>Flutter and Dart with Riverpod, shipping to iOS and Android from one codebase.</p></div>
         <div><h3>Backend and APIs</h3><p>REST APIs with Python and FastAPI, JWT authentication, PostgreSQL, SQL and GraphQL.</p></div>
         <div><h3>Architecture</h3><p>MVVM, Clean Architecture, design patterns and modular, feature-first apps.</p></div>
+        <div><h3>AI Agents</h3><p>AI agent creation and AI-powered app features, including on-device AI with Apple Foundation Models.</p></div>
+        <div><h3>AI Agent Coding</h3><p>Building apps with AI coding agents, including Claude Code and Codex.</p></div>
         <div><h3>Release and DevOps</h3><p>CI/CD, App Store and Google Play deployment, Azure, GitHub, Bitbucket and Jira.</p></div>
         <div><h3>Leadership</h3><p>Technical direction, mentoring, code reviews, Agile delivery and client communication.</p></div>
       </div>
-      <dl class="study">
-        <div><dt>B.Tech, Computer Science Engineering</dt><dd>Andhra University, Visakhapatnam</dd></div>
-        <div><dt>Flutter Bootcamp</dt><dd>Udemy, 2025</dd></div>
-        <div><dt>Python for Senior Developers</dt><dd>Udemy, 2020</dd></div>
-        <div><dt>Master in App Development, Swift iOS</dt><dd>Udemy, 2018</dd></div>
-      </dl>
     </div>
+  </section>
+
+  <section id="education">
+    <div class="heading"><h2>Education</h2></div>
+    <dl class="study">
+      <div><dt>B.Tech, Computer Science Engineering</dt><dd>Andhra University, Visakhapatnam</dd></div>
+    </dl>
+  </section>
+
+  <section id="certifications">
+    <div class="heading"><h2>Certifications</h2></div>
+    <dl class="study">
+      <div><dt>Flutter Bootcamp</dt><dd>Udemy, 2025</dd></div>
+      <div><dt>Python for Senior Developers</dt><dd>Udemy, 2020</dd></div>
+      <div><dt>Master in App Development, Swift iOS</dt><dd>Udemy, 2018</dd></div>
+    </dl>
   </section>
 
   <section id="contact">
     <div class="heading"><h2>Contact</h2></div>
     <div class="contact">
-      <p>I'm open to opportunities in Hyderabad and Bangalore, whether remote, hybrid or onsite.</p>
+      <p>Have an app idea, a project to discuss or a question about my work? Please feel free to get in touch. I'd be happy to hear from you.</p>
       <a class="big" href="mailto:sk.saragadam@gmail.com">sk.saragadam@gmail.com</a>
-      <!-- SOCIAL: add more accounts as extra links in this row -->
       <div class="links social">
         <a href="https://linkedin.com/in/siva-kumar-saragadam-546902164">LinkedIn <svg><use href="#i-out"/></svg></a>
         <a href="https://github.com/Sivakumar-Saragadam">GitHub <svg><use href="#i-out"/></svg></a>
+        <a href="https://x.com/siva_thexcoder">Twitter <svg><use href="#i-out"/></svg></a>
+        <a href="https://www.instagram.com/thexcoderr">Instagram <svg><use href="#i-out"/></svg></a>
       </div>
     </div>
   </section>
