@@ -69,6 +69,10 @@ h3, h4, dt, .who b, .big { font-family: var(--rounded); }
 
 .job { display: flex; justify-content: space-between; gap: 1rem; }
 .past { margin-top: 1.750rem; padding-top: 2.250rem; border-top: 1px solid var(--line); }
+.job > div:first-child p { color: var(--fg); font-weight: 600; }
+
+.role { margin-top: 2rem; }
+.role + .points { margin-top: .5rem; }
 .meta { text-align: right; }
 .meta span { font: 400 .84rem/1.75rem "Geist Mono", ui-monospace, monospace; letter-spacing: -.035em; }
 .meta p { font-size: .9rem; }
