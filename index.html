@@ -3,226 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siva Kumar Saragadam, Tech Lead &amp; Full Stack Engineer</title>
-<meta name="description" content="Tech Lead and full stack software engineer in Hyderabad, India, with 8+ years of experience in mobile apps. Builds iOS and Android apps and REST APIs.">
+<title>Siva Kumar Saragadam | Tech Lead &amp; Full Stack Engineer</title>
+<meta name="description" content="Tech Lead and full stack software engineer in Hyderabad, India, with 9+ years of experience in software development. Builds iOS and Android apps and REST APIs.">
 <meta property="og:title" content="Siva Kumar Saragadam">
-<meta property="og:description" content="Tech Lead and full stack software engineer with 8+ years of experience in mobile apps. Also develops REST APIs.">
+<meta property="og:description" content="Tech Lead and full stack software engineer with 9+ years of experience in software development. Also develops REST APIs.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/portrait.webp?v=5" as="image">
+<link rel="stylesheet" href="css/styles.css">
 <script>
-  (function () {
-    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
-    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-  })();
+(function () {
+  var d = document.documentElement, t, seen;
+  try { t = localStorage.getItem('theme'); seen = sessionStorage.getItem('seen'); } catch (e) {}
+  d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  // a refresh always starts at the top
+  history.scrollRestoration = 'manual'; if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.loading = '';
+  setTimeout(function () { delete d.dataset.loading; }, 5000);
+})();
 </script>
+<script type="module" src="js/main.js"></script>
 </head>
-<body id="top">
+<body>
 <svg hidden>
-  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.040-2.040.027-3.910 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.090 1.013 1.454 2.208 3.090 3.792 3.039 1.520-.065 2.090-.987 3.935-.987 1.831 0 2.350.987 3.960.948 1.637-.026 2.676-1.480 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.220-4.857-.026-3.040 2.480-4.494 2.597-4.559-1.429-2.090-3.623-2.324-4.390-2.376-2-.156-3.675 1.090-4.610 1.090zM15.530 3.830c.843-1.012 1.400-2.427 1.245-3.830-1.207.052-2.662.805-3.532 1.818-.780.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><g stroke-width="1.2" stroke-linejoin="round"><path fill="#4285f4" stroke="#4285f4" d="M3.500 2.800V21.200L12.700 12Z"/><path fill="#ea4335" stroke="#ea4335" d="M3.900 2.300 16.200 8.700 13 11.700Z"/><path fill="#34a853" stroke="#34a853" d="M3.900 21.700 16.200 15.300 13 12.300Z"/><path fill="#fbbc04" stroke="#fbbc04" d="M16.600 9 21.600 12 16.600 15 13.500 12Z"/></g></symbol>
-  <symbol id="i-out" viewBox="0 0 16 16"><path d="M4 12 12 4M5.5 4H12v6.5"/></symbol>
+  <symbol id="mark" viewBox="2 8 54 44"><g transform="translate(7 14) scale(.73 .82)" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8C24 3 11 5 12 14C13 22 27 20 26 30C25 40 9 41 5 33"/><path d="M43 5C41 17 38 29 36 40M64 6C55 14 47 21 40 24C49 25 54 33 63 39"/></g></symbol>
 </svg>
 
-<nav class="nav wrap" aria-label="Main">
-  <a href="#work">Work</a>
-  <a href="#projects">Projects</a>
-  <a href="#expertise">Expertise</a>
-  <a class="wide" href="#contact">Contact</a>
-  <!-- CV: this copy leaves out the phone number -->
-  <a href="Siva_Kumar_Saragadam_Resume.pdf" target="_blank" rel="noopener">CV</a>
-  <span class="rule" aria-hidden="true"></span>
-  <button class="theme" type="button" aria-label="Switch color theme">
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg>
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
-  </button>
-</nav>
+<div class="bar" aria-hidden="true"></div>
+<div class="loader" aria-hidden="true">
+  <p class="loader-top"><svg width="30" height="24"><use href="#mark"/></svg>Siva Kumar Saragadam</p>
+  <p class="loader-note">Portfolio ©2026</p>
+  <p class="loader-count">000</p><span class="loader-line"></span>
+</div>
 
-<main class="wrap">
-  <header class="intro">
-    <div>
-      <div class="identity"><img class="photo" src="assets/profile.webp" alt="Siva Kumar Saragadam" width="120" height="120"><p class="who"><b>Tech Lead &amp; Full Stack Software Engineer</b><span>Hyderabad, India</span></p></div>
-      <h1>Siva Kumar<br>Saragadam<span>.</span></h1>
-      <p class="lede">I'm a full stack developer with 8+ years of experience in mobile apps, software development and full stack engineering. I also develop REST APIs, and I design my own products end to end, from the first idea through development to delivery and deployment.</p>
-      <dl class="sides">
-        <div><dt>Frontend</dt><dd>iOS and Android, with Swift and Flutter</dd></div>
-        <div><dt>Backend</dt><dd>REST APIs, with Python</dd></div>
-        <div><dt>Database</dt><dd>PostgreSQL, with Supabase</dd></div>
-      </dl>
-      <div class="actions">
-        <a class="pill" href="mailto:sk.saragadam@gmail.com">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.500 8 6 8-6"/></svg>
-          sk.saragadam@gmail.com</a>
-        <div class="icons">
-        <a class="circle" href="https://github.com/Sivakumar-Saragadam" aria-label="GitHub">
-          <svg class="solid" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27s1.360.09 2 .27c1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.010 8.010 0 0 0 16 8c0-4.420-3.580-8-8-8Z"/></svg></a>
-        <a class="circle" href="https://linkedin.com/in/siva-kumar-saragadam-546902164" aria-label="LinkedIn">
-          <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 2h-17A1.500 1.500 0 0 0 2 3.500v17A1.500 1.500 0 0 0 3.500 22h17a1.500 1.500 0 0 0 1.500-1.500v-17A1.500 1.500 0 0 0 20.500 2ZM8 19H5V9.500h3ZM6.500 8.200a1.750 1.750 0 1 1 0-3.500 1.750 1.750 0 0 1 0 3.500ZM19 19h-3v-4.700c0-1.200-.4-2-1.500-2-1.200 0-1.700.9-1.700 2V19h-3V9.500h2.900v1.300c.4-.7 1.300-1.500 2.800-1.500 2 0 3.500 1.300 3.500 4.100Z"/></svg></a>
-        <a class="circle" href="https://x.com/siva_thexcoder" aria-label="Twitter">
-          <svg class="solid" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.250h3.308l-7.227 8.260 8.502 11.240H16.170l-5.214-6.817L4.990 21.750H1.680l7.730-8.835L1.254 2.250H8.080l4.713 6.231Zm-1.161 17.520h1.833L7.084 4.126H5.117Z"/></svg></a>
-        <a class="circle" href="https://www.instagram.com/thexcoderr" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.200"/><path d="M17.200 6.800h.01"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <button class="drawing" type="button" aria-label="Change artwork, 1 of 4">
-      <canvas width="1100" height="1100" aria-hidden="true"></canvas>
-    </button>
-  </header>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Siva Kumar Saragadam, back to top"><svg width="34" height="28" aria-hidden="true"><use href="#mark"/></svg><em>Tech Lead &amp; Full Stack Engineer</em></a>
+  <nav aria-label="Main">
+    <ul class="links">
+      <li><a href="#work" data-roll>Work</a></li>
+      <li><a href="#skills" data-roll>Skills</a></li>
+      <li><a href="#about" data-roll>About</a></li>
+      <li><a href="#experience" data-roll>Experience</a></li>
+      <li><a href="Siva_Kumar_Saragadam_Resume.pdf" target="_blank" rel="noopener" data-roll>CV</a></li>
+    </ul>
+    <button class="theme" type="button" aria-label="Switch between light and dark"><span class="knob"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g class="sun" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g><path class="moon" fill="currentColor" d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg></span></button>
+    <a class="cta" href="#contact"><span data-roll>Contact</span><i aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v11M3.500 8.500 8 13l4.500-4.500"/></svg></i></a>
+    <button class="burger" type="button" popovertarget="menu" aria-label="Sections"><span></span><span></span></button>
+    <ul id="menu" popover>
+      <li><a href="#work">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="Siva_Kumar_Saragadam_Resume.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </nav>
+</header>
 
-  <section id="work">
-    <div class="heading">
-      <h2>Work</h2>
-    </div>
-    <div>
-      <div class="job">
-        <div><h3>Saven Tech</h3><p>Tech Lead</p></div>
-        <div class="meta"><span>Dec 2023 – Present</span><p>Hyderabad</p></div>
-      </div>
-      <ul class="points">
-        <li>Lead a 10-member team that designs, builds, tests and maintains production iOS and Android apps.</li>
-        <li>Own delivery from requirements and architecture through CI/CD, store releases and production support.</li>
-        <li>Mentor 7+ developers through architecture decisions, code reviews and production troubleshooting.</li>
-        <li>Act as a primary technical contact for clients, turning business needs into technical solutions.</li>
-      </ul>
-      <div class="job role">
-        <div><p>Senior Developer</p></div>
-        <div class="meta"><span>Dec 2020 – Dec 2023</span></div>
-      </div>
-      <ul class="points">
-        <li>Developed and maintained production iOS apps for clients, from development to App Store release.</li>
-      </ul>
-      <div class="job role">
-        <div><p>Junior Developer</p></div>
-        <div class="meta"><span>Dec 2018 – Dec 2020</span></div>
-      </div>
-      <ul class="points">
-        <li>Developed features and fixed issues in client iOS apps using Swift, as part of the mobile team.</li>
-      </ul>
+<main>
+<section id="top" class="hero">
+  <h1 class="tagline"><span class="sr">Siva Kumar Saragadam, Tech Lead and Full Stack Engineer: </span>Building apps and APIs<br>end to end.</h1>
+  <div class="glow" aria-hidden="true"></div>
+  <canvas class="ribbon" aria-hidden="true"></canvas>
+  <span class="float" aria-hidden="true"><img src="assets/apps/careerqora-logo.webp" alt=""></span>
+  <span class="float" aria-hidden="true"><img src="assets/apps/nexokit-logo.webp" alt=""></span>
+  <span class="float" aria-hidden="true"><img src="assets/apps/expense-logo.webp" alt=""></span>
+  <span class="float" aria-hidden="true"><img src="assets/apps/vybe-icon.webp" alt=""></span>
+  <div class="photo"><img src="assets/portrait.webp?v=5" alt="Siva Kumar Saragadam" width="1250" height="1066" draggable="false"></div>
+  <p class="first" data-lift>Siva Kumar</p>
+  <p class="last" data-lift>Saragadam</p>
+  <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><path id="ring" d="M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none"/><text textLength="236"><textPath href="#ring" textLength="236">Tech lead • Full stack engineer • iOS &amp; Android •</textPath></text></g><path d="M50 44v12M44 50h12" stroke="currentColor" stroke-width="1.500"/></svg>
+  <p class="corner">Hyderabad, India</p>
+</section>
 
-      <h3 class="sub">Client Apps Delivered as a Tech Lead</h3>
-      <ul class="apps">
-        <li><div><h4><a href="https://apps.apple.com/us/app/examworks/id1437126109">ExamWorks <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/examworks.png" alt="ExamWorks app logo" width="56" height="56"></div>
-          <p>Case management, medical records and dictation for 2,000+ physicians and medical consultants.</p><span>Swift, UIKit, AVFoundation</span></li>
-        <li><div><h4><a href="https://apps.apple.com/us/app/mes-solutions/id1633378964">MES Solutions <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/mes.png" alt="MES Solutions app logo" width="56" height="56"></div>
-          <p>Secure tracking of independent medical exam cases, with biometric sign-in and in-app documents.</p><span>SwiftUI, MVVM, Core Data</span></li>
-        <li><div><h4><a href="https://apps.apple.com/us/app/amrmobile/id961860847">AMR Mobile <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/amr.png" alt="AMR Mobile app logo" width="56" height="56"></div>
-          <p>Medical reviewers read records and accept or reject cases from their phone.</p><span>SwiftUI, Clean Architecture</span></li>
-        <li><div><h4><a href="https://play.google.com/store/apps/details?id=com.mobile.iil&amp;hl=en_IN">IIL Home <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/iil.png" alt="IIL Home app logo" width="56" height="56"></div>
-          <p>Employee services for Indian Immunologicals, including SAP purchase order and gate pass approvals.</p><span>SwiftUI, SAP, REST APIs</span></li>
-        <li><div><h4><a href="https://apps.apple.com/us/app/aspire-lifestyles-concierge/id1494663065">Aspire Lifestyles <svg><use href="#i-out"/></svg></a></h4><img src="assets/apps/aspire.png" alt="Aspire Lifestyles app logo" width="56" height="56"></div>
-          <p>Connects premium customers with concierge staff for travel, dining and entertainment.</p><span>Swift, UIKit, Chat</span></li>
-      </ul>
+<section id="work" class="work" aria-label="Personal projects">
+  <div class="stage">
+    <h2 class="label">Personal Projects</h2>
+    <p class="count"><span class="reel"></span> / <span class="total"></span></p>
+    <div class="ring"><canvas aria-hidden="true"></canvas><span class="open" aria-hidden="true"><b></b><i>↗</i></span></div>
+    <div class="panels"></div>
+    <nav class="tabs" aria-label="Projects"></nav>
+  </div>
+</section>
 
-      <div class="job past">
-        <div><h3>Dreamfly Aviations</h3><p>Customer Support Executive</p></div>
-        <div class="meta"><span>Sep 2016 – Jun 2018</span></div>
-      </div>
-      <ul class="points">
-        <li>Helped customers with their business and daily operational needs, and resolved their queries.</li>
-      </ul>
-    </div>
-  </section>
+<section id="skills" class="skills" aria-label="Skills">
+  <div class="stage">
+    <div class="tube" aria-hidden="true"><canvas class="rain"></canvas></div>
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <h2 class="label">Things I am good at</h2>
+    <div class="filters"><div class="panel" id="skill-panel" hidden><ul></ul></div><button type="button" class="toggle" aria-expanded="false" aria-controls="skill-panel"><span>All skills</span><i aria-hidden="true"></i></button></div>
+    <ul class="sr skill-list"></ul>
+  </div>
+</section>
 
-  <section id="projects">
-    <div class="heading"><h2>Projects</h2><span class="pending">My own products</span></div>
-    <div class="projects">
-      <article>
-        <div class="cover cq"><img src="assets/apps/careerqora-logo.webp" alt="CareerQora app logo" width="400" height="400"></div>
-        <h3>CareerQora</h3>
-        <p>An AI career companion. It maps your skills, matches you to jobs, reviews your resume and runs mock interviews. I built the native iOS app and its backend on my own.</p>
-        <p class="stack">Full stack: SwiftUI, Python, FastAPI, PostgreSQL</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/in/app/careerqora/id6841413471"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
-        </div>
-      </article>
-      <article>
-        <div class="cover vy"><img src="assets/apps/vybe.webp" alt="VYBE app logo" width="400" height="390"></div>
-        <h3>VYBE</h3>
-        <p>A location-based community and discovery app for finding events nearby. I'm the only developer on both the app and its backend.</p>
-        <p class="stack">Full stack: Flutter, Python, FastAPI, PostgreSQL</p>
-        <!-- VYBE: not released, so these do nothing. To activate, change span to a and add href -->
-        <div class="stores">
-          <span class="store"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></span>
-          <span class="store"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></span>
-        </div>
-      </article>
-      <article>
-        <div class="cover nk"><img src="assets/apps/nexokit-logo.webp" alt="NexoKit app logo" width="400" height="400"></div>
-        <h3>NexoKit</h3>
-        <p>More than 13 everyday tools in one app, including EMI, GST and BMI calculators, currency and unit conversion, QR codes and weather.</p>
-        <p class="stack">Flutter for iOS and Android, Riverpod</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/in/app/nexokit/id6835963155"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.nexokit.app"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a>
-        </div>
-      </article>
-      <article>
-        <div class="cover sk"><img src="assets/apps/expense-logo.webp" alt="SK Expense Tracker app logo" width="400" height="400"></div>
-        <h3>SK Expense Tracker</h3>
-        <p>Income, expenses, budgets and reports across multiple accounts. There is no sign-in, and your data stays on your device.</p>
-        <p class="stack">Flutter for iOS and Android, Riverpod</p>
-        <div class="stores">
-          <a class="store" href="https://apps.apple.com/in/app/sk-expense-tracker/id6836480767"><svg aria-hidden="true"><use href="#i-apple"/></svg><span>App Store</span></a>
-          <a class="store" href="https://play.google.com/store/apps/details?id=com.sk.expensetracker"><svg aria-hidden="true"><use href="#i-play"/></svg><span>Google Play</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
+<section id="about" class="about" aria-label="About">
+  <h2><span class="left" data-lift>Idea</span> <span class="right" data-lift>to launch.</span></h2>
+  <p class="who">I'm a full stack developer with 9+ years of experience in software development and full stack engineering.</p>
+  <p class="how">I also develop REST APIs, and I design my own products end to end, from the first idea to delivery and deployment. I build what matters.</p>
+</section>
 
-  <section id="expertise">
-    <div class="heading"><h2>Expertise</h2></div>
-    <div>
-      <div class="skills">
-        <div><h3>Native iOS</h3><p>Swift, SwiftUI, UIKit, Combine, Core Data, AVFoundation and push notifications.</p></div>
-        <div><h3>Cross-platform</h3><p>Flutter and Dart with Riverpod, shipping to iOS and Android from one codebase.</p></div>
-        <div><h3>Backend and APIs</h3><p>REST APIs with Python and FastAPI, JWT authentication, PostgreSQL, SQL and GraphQL.</p></div>
-        <div><h3>Architecture</h3><p>MVVM, Clean Architecture, design patterns and modular, feature-first apps.</p></div>
-        <div><h3>AI Agents</h3><p>AI agent creation and AI-powered app features, including on-device AI with Apple Foundation Models.</p></div>
-        <div><h3>AI Agent Coding</h3><p>Building apps with AI coding agents, including Claude Code and Codex.</p></div>
-        <div><h3>Release and DevOps</h3><p>CI/CD, App Store and Google Play deployment, Azure, GitHub, Bitbucket and Jira.</p></div>
-        <div><h3>Leadership</h3><p>Technical direction, mentoring, code reviews, Agile delivery and client communication.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="education">
-    <div class="heading"><h2>Education</h2></div>
-    <dl class="study">
-      <div><dt>B.Tech, Computer Science Engineering</dt><dd>Andhra University, Visakhapatnam</dd></div>
-    </dl>
-  </section>
-
-  <section id="certifications">
-    <div class="heading"><h2>Certifications</h2></div>
-    <dl class="study">
+<section id="experience" class="experience" aria-label="Experience">
+  <h2 class="headline">The road so far.</h2>
+  <div class="road">
+    <svg class="line" aria-hidden="true"><path/><path/><circle r="11"/></svg>
+    <ol class="stops"></ol>
+    <span class="end"></span>
+  </div>
+  <h2 class="headline apps-title">Shipped for clients.</h2>
+  <p class="sub">Client apps I delivered as a Tech Lead.</p>
+  <ul class="stats">
+    <li><b>15+</b><span>Mobile apps delivered</span></li>
+    <li><b>3,000+</b><span>Physicians and consultants served by ExamWorks</span></li>
+    <li><b>9+</b><span>Members mentored</span></li>
+  </ul>
+  <ul class="cards"></ul>
+  <div class="study">
+    <h2>Education</h2>
+    <dl><div><dt>B.Tech, Computer Science Engineering</dt><dd>Andhra University, Visakhapatnam</dd></div></dl>
+    <h2>Certifications</h2>
+    <dl>
       <div><dt>Flutter Bootcamp</dt><dd>Udemy, 2025</dd></div>
       <div><dt>Python for Senior Developers</dt><dd>Udemy, 2020</dd></div>
       <div><dt>Master in App Development, Swift iOS</dt><dd>Udemy, 2018</dd></div>
     </dl>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="heading"><h2>Contact</h2></div>
-    <div class="contact">
-      <p>Have an app idea, a project to discuss or a question about my work? Please feel free to get in touch. I'd be happy to hear from you.</p>
-      <a class="big" href="mailto:sk.saragadam@gmail.com">sk.saragadam@gmail.com</a>
-      <div class="links social">
-        <a href="https://linkedin.com/in/siva-kumar-saragadam-546902164">LinkedIn <svg><use href="#i-out"/></svg></a>
-        <a href="https://github.com/Sivakumar-Saragadam">GitHub <svg><use href="#i-out"/></svg></a>
-        <a href="https://x.com/siva_thexcoder">Twitter <svg><use href="#i-out"/></svg></a>
-        <a href="https://www.instagram.com/thexcoderr">Instagram <svg><use href="#i-out"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Siva Kumar Saragadam</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+<section id="contact" class="contact" aria-label="Contact">
+  <h2 class="headline">Have an app idea?</h2>
+  <a class="mail" href="mailto:sk.saragadam@gmail.com"><span data-roll>sk.saragadam@gmail.com</span> ↗</a>
+  <div class="social">
+    <canvas aria-hidden="true"></canvas>
+    <ul>
+      <li><a href="https://github.com/Sivakumar-Saragadam" target="_blank" rel="noopener" data-icon="github"><b>GitHub</b><span>@Sivakumar-Saragadam</span></a></li>
+      <li><a href="https://linkedin.com/in/siva-kumar-saragadam-546902164" target="_blank" rel="noopener" data-icon="linkedin"><b>LinkedIn</b><span>/in/siva-kumar-saragadam</span></a></li>
+      <li><a href="https://x.com/siva_thexcoder" target="_blank" rel="noopener" data-icon="x"><b>Twitter</b><span>@siva_thexcoder</span></a></li>
+      <li><a href="https://www.instagram.com/thexcoderr" target="_blank" rel="noopener" data-icon="instagram"><b>Instagram</b><span>@thexcoderr</span></a></li>
+    </ul>
+  </div>
+</section>
 </main>
-<script src="scene.js?v=14"></script>
-<script src="main.js?v=14"></script>
+
+<footer>
+  <div class="kinetic" aria-hidden="true"><p><span>Let's build something great — </span><span>Let's build something great — </span></p><p><span>iOS — Android — Flutter — FastAPI — AI — </span><span>iOS — Android — Flutter — FastAPI — AI — </span></p><p><span>Design. Code. Ship. Repeat. </span><span>Design. Code. Ship. Repeat. </span></p></div>
+  <canvas class="sky" aria-hidden="true"></canvas>
+  <div class="foot-top">
+    <p>Every app is in a rush.<br>Thanks for stopping by.</p>
+    <a class="up" href="#top" data-roll>Back to top ↑</a>
+  </div>
+    <p class="small"><span>© 2026 Siva Kumar Saragadam</span><span>Building apps and APIs end to end</span></p>
+</footer>
+
+<dialog class="project" data-lenis-prevent aria-label="Project details"></dialog>
 </body>
 </html>
