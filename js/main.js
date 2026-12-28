@@ -18,18 +18,6 @@ $$('[data-lift]').forEach(el => { split(el, 'lift'); if (still) return;
   const run = () => { let busy = false; ch.forEach((c, i) => { const mid = c.offsetLeft + c.offsetWidth / 2, goal = x === null ? 0 : -Math.exp(-(((mid - x) / (el.offsetHeight * .8)) ** 2)) * el.offsetHeight * .2; y[i] = lerp(y[i], goal, .16); if (Math.abs(y[i] - goal) > .1) busy = true; c.style.transform = `translateY(${y[i].toFixed(2)}px)`; }); raf = busy || x !== null ? requestAnimationFrame(run) : 0; };
   el.addEventListener('pointermove', e => { x = e.clientX - el.getBoundingClientRect().left; raf ||= requestAnimationFrame(run); }); el.addEventListener('pointerleave', () => x = null); });
 
-/* loader */
-const enter = () => { if (still) return;
-  $$('.hero .lift').forEach(l => $$('span', l).forEach((c, i) => c.animate([{ translate: '0 .6em', opacity: 0 }, { translate: '0', opacity: 1 }], { duration: 700, delay: 120 + i * 35, easing: 'cubic-bezier(.2,1,.3,1)', fill: 'backwards' })));
-  $('.photo img').animate([{ translate: '0 12%', opacity: 0 }, { translate: '0', opacity: 1 }], { duration: 900, easing: 'cubic-bezier(.2,1,.3,1)' }); };
-if ('loading' in root.dataset) {
-  const el = $('.loader'), num = $('.loader-count'), t0 = performance.now();
-  const step = t => { const p = clamp((t - t0) / 1300), e = 1 - (1 - p) ** 3; num.textContent = String(Math.round(e * 100)).padStart(3, '0'); el.style.setProperty('--p', e);
-    if (p < 1) return requestAnimationFrame(step); try { sessionStorage.setItem('seen', 1); } catch {}
-    el.classList.add('out'); delete root.dataset.loading; enter(); setTimeout(() => el.classList.remove('out'), 900); };
-  requestAnimationFrame(step);
-} else enter();
-
 /* theme, revealed as a circle from the switch */
 $('.theme').onclick = e => {
   const flip = () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch {} };

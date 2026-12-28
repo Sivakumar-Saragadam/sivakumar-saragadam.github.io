@@ -17,3 +17,4 @@ Then open http://localhost:4321.
 - [three.js](https://threejs.org) and [Lenis](https://github.com/darkroomengineering/lenis), MIT licence
 - Geist and Nunito fonts, SIL Open Font Licence
 - Booster T1 robot model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), Apache 2.0, simplified for the web
+- 3D avatar modelled for this site, with its look based on [this illustration on Vecteezy](https://www.vecteezy.com/png/48216763-young-smiling-man-head-avatar-with-brown-beard-3d-people-character-illustration-cartoon-minimal-style), used under the Vecteezy Free License

@@ -1,9 +1,9 @@
 import * as T from './vendor/three.js';
 import { clamp, damp, canvas2d, texture } from './util.js';
 
-// A stylised 3D avatar of Siva, sculpted for this site from his portrait. assets/avatar.bin holds the sculpted parts.
+// A stylised 3D avatar of Siva, sculpted for this site. assets/avatar.bin holds the sculpted parts.
 // Measurements are in head units: the chin is at -1 and the crown at +1. The left limbs are mirrored for the right side.
-const EYE = [.282, .035, .415], R = .232, HIP = -4.02, KNEE = -1.55, ELBOW = -1.16;
+const EYE = [.258, .035, .478], R = .165, HIP = -4.02, KNEE = -1.55, ELBOW = -1.16;
 
 const load = async url => {
   const r = await fetch(url); if (!r.ok) throw new Error(url); const buf = await r.arrayBuffer(), n = new DataView(buf).getUint32(0, true), base = 4 + n, list = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), out = {};
@@ -25,24 +25,24 @@ const bendy = (m, pivot, soft) => { const u = { value: 0 }, before = m.onBeforeC
 function iris() {
   const [c, x] = canvas2d(512, 512), g = (r, s) => { const q = x.createRadialGradient(256, 256, 0, 256, 256, r); s.forEach(([o, v]) => q.addColorStop(o, v)); return q; };
   x.fillStyle = g(256, [[0, '#fbf6f1'], [.62, '#f3ebe5'], [1, '#d9b9ac']]); x.fillRect(0, 0, 512, 512);
-  x.save(); x.beginPath(); x.arc(256, 262, 150, 0, 7); x.clip(); const q = x.createLinearGradient(0, 112, 0, 412); [[0, '#1c0c05'], [.45, '#4a230d'], [1, '#a45c24']].forEach(s => q.addColorStop(...s)); x.fillStyle = q; x.fillRect(0, 0, 512, 512);
-  x.lineWidth = 2; for (let i = 0; i < 110; i++) { const a = i / 110 * Math.PI * 2, r = 108 + (i * 37 % 19); x.strokeStyle = i % 2 ? '#d08a4640' : '#1c0d0740'; x.beginPath(); x.moveTo(256 + Math.cos(a) * 66, 262 + Math.sin(a) * 66); x.lineTo(256 + Math.cos(a) * r, 262 + Math.sin(a) * r); x.stroke(); }
+  x.save(); x.beginPath(); x.arc(256, 262, 150, 0, 7); x.clip(); const q = x.createLinearGradient(0, 112, 0, 412); [[0, '#1c0c05'], [.45, '#361a0d'], [1, '#74401f']].forEach(s => q.addColorStop(...s)); x.fillStyle = q; x.fillRect(0, 0, 512, 512);
+  x.lineWidth = 2; for (let i = 0; i < 110; i++) { const a = i / 110 * Math.PI * 2, r = 108 + (i * 37 % 19); x.strokeStyle = i % 2 ? '#a8683830' : '#1c0d0740'; x.beginPath(); x.moveTo(256 + Math.cos(a) * 66, 262 + Math.sin(a) * 66); x.lineTo(256 + Math.cos(a) * r, 262 + Math.sin(a) * r); x.stroke(); }
   const e = x.createRadialGradient(256, 262, 108, 256, 262, 150); e.addColorStop(0, '#12070300'); e.addColorStop(.8, '#120703d0'); e.addColorStop(1, '#120703'); x.fillStyle = e; x.fillRect(0, 0, 512, 512); x.restore();
   x.fillStyle = '#080404'; x.beginPath(); x.arc(256, 262, 72, 0, 7); x.fill(); x.fillStyle = '#ffffff'; x.beginPath(); x.arc(210, 208, 30, 0, 7); x.fill(); x.fillStyle = '#ffffff70'; x.beginPath(); x.arc(306, 322, 14, 0, 7); x.fill();
   return texture(c);
 }
 
 // Returns { g, pose, look }. He faces +z with +y up and his origin is the hips, about one unit tall after scaling.
-export async function avatar(url = 'assets/avatar.bin') {
+export async function avatar(url = 'assets/avatar.bin?v=3') {
   const part = await load(url), g = new T.Group(), all = new T.Group(); g.add(all); all.position.y = -HIP;
   const add = (geo, m, to) => { const o = new T.Mesh(geo, m); o.frustumCulled = false; to.add(o); return o; }, group = (to, x, y, z) => { const o = new T.Group(); o.position.set(x, y, z); to.add(o); return o; };
   const knit = 'sin(vAt.x * 62.) * .0050 + sin(vAt.y * 80. + sin(vAt.x * 62.) * 1.4) * .0028', cloth = 'sin((vAt.x + vAt.y) * 90.) * .0014';
-  const skin = mat({ roughness: .58, specularIntensity: .45, emissive: '#7a3014', emissiveIntensity: .07, sheen: .25, sheenColor: '#ff9d78', sheenRoughness: .5 }), wool = () => relief(mat({ roughness: .86, sheen: .18, sheenColor: '#c8486a', sheenRoughness: .55 }), knit), denim = () => relief(mat({ roughness: .82 }), cloth);
+  const skin = mat({ roughness: .58, specularIntensity: .45, emissive: '#8a4a34', emissiveIntensity: .05, sheen: .25, sheenColor: '#ff9d78', sheenRoughness: .5 }), wool = () => relief(mat({ roughness: .86, sheen: .18, sheenColor: '#c8486a', sheenRoughness: .55 }), knit), denim = () => relief(mat({ roughness: .82 }), cloth);
   const spine = group(all, 0, -3.6, 0), top = group(spine, 0, 3.6, 0); add(part.sweater, wool(), top); add(part.neck, skin, top); add(part.zip, mat({ roughness: .28, metalness: .9 }), top); add(part.pelvis, denim(), all);
-  const nod = group(top, 0, -1.15, -.15), head = group(nod, 0, .90, .15); head.scale.setScalar(.94);
-  add(part.skin, skin, head); add(part.beard, mat({ roughness: .62 }), head); add(part.hair, mat({ roughness: .5, sheen: .1, sheenColor: '#a06a48', sheenRoughness: .4 }), head); add(part.teeth, mat({ roughness: .25 }), head);
+  const nod = group(top, 0, -1.15, -.15), head = group(nod, 0, .90, .15); head.scale.setScalar(.98);
+  add(part.skin, skin, head); add(part.beard, mat({ roughness: .62 }), head); add(part.hair, mat({ roughness: .46, sheen: .15, sheenColor: '#b07a58', sheenRoughness: .4 }), head);
   const ball = new T.SphereGeometry(R, 40, 28), P = ball.attributes.position, uv = ball.attributes.uv; for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) / R / 2 + .5, P.getY(i) / R / 2 + .5);
-  const white = new T.MeshPhysicalMaterial({ map: iris(), roughness: .12, clearcoat: 1, clearcoatRoughness: .05 }), lid = new T.SphereGeometry(R + .008, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), shade = new T.MeshPhysicalMaterial({ color: '#7a4630', roughness: .55, side: T.DoubleSide });
+  const white = new T.MeshPhysicalMaterial({ map: iris(), roughness: .12, clearcoat: 1, clearcoatRoughness: .05 }), lid = new T.SphereGeometry(R + .008, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), shade = new T.MeshPhysicalMaterial({ color: '#d29a76', roughness: .55, side: T.DoubleSide });
   const eyes = [], lids = []; for (const s of [1, -1]) { const o = group(head, s * EYE[0], EYE[1], EYE[2]); eyes.push(add(ball, white, o)); lids.push(add(lid, shade, o)); }
   const limbs = [1, -1].map(s => {
     const [w, elbow] = bendy(wool(), ELBOW, .3), [d, knee] = bendy(denim(), KNEE, .36), side = group(top, 0, 0, 0), low = group(all, 0, 0, 0); side.scale.x = low.scale.x = s;

@@ -15,13 +15,11 @@
 <link rel="stylesheet" href="css/styles.css">
 <script>
 (function () {
-  var d = document.documentElement, t, seen;
-  try { t = localStorage.getItem('theme'); seen = sessionStorage.getItem('seen'); } catch (e) {}
+  var d = document.documentElement, t;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
   d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   // a refresh always starts at the top
   history.scrollRestoration = 'manual'; if (performance.getEntriesByType('navigation')[0]?.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
-  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.dataset.loading = '';
-  setTimeout(function () { delete d.dataset.loading; }, 5000);
 })();
 </script>
 <script type="module" src="js/main.js"></script>
@@ -32,11 +30,6 @@
 </svg>
 
 <div class="bar" aria-hidden="true"></div>
-<div class="loader" aria-hidden="true">
-  <p class="loader-top"><svg width="30" height="24"><use href="#mark"/></svg>Siva Kumar Saragadam</p>
-  <p class="loader-note">Portfolio ©2026</p>
-  <p class="loader-count">000</p><span class="loader-line"></span>
-</div>
 
 <header class="top">
   <a class="brand" href="#top" aria-label="Siva Kumar Saragadam, back to top"><svg width="34" height="28" aria-hidden="true"><use href="#mark"/></svg><em>Tech Lead &amp; Full Stack Engineer</em></a>
