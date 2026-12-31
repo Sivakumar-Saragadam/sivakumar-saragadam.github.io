@@ -59,7 +59,7 @@ export function initWork(openProject) {
   try { gl = renderer(canvas); } catch { return; }
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50), tilt = new T.Group(), spin = new T.Group();
   scene.add(tilt); tilt.add(spin); tilt.rotation.z = .075;
-  const R = 2.3, pw = 3.15, ph = pw * H / W, step = Math.PI * 2 / n;
+  const pw = 3.15, ph = pw * H / W, step = Math.PI * 2 / n, R = Math.max(2.3, (pw + .46) / step); // the ring grows so its cards never overlap
   const geo = new T.PlaneGeometry(pw, ph, 60, 1), pos = geo.attributes.position;
   for (let i = 0; i < pos.count; i++) { const a = pos.getX(i) / R; pos.setX(i, Math.sin(a) * R); pos.setZ(i, Math.cos(a) * R); }
   const panels = projects.map((p, i) => {

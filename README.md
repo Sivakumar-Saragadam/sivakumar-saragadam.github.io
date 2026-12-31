@@ -18,3 +18,4 @@ Then open http://localhost:4321.
 - Geist and Nunito fonts, SIL Open Font Licence
 - Booster T1 robot model from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), Apache 2.0, simplified for the web
 - 3D avatar modelled for this site, with its look based on [this illustration on Vecteezy](https://www.vecteezy.com/png/48216763-young-smiling-man-head-avatar-with-brown-beard-3d-people-character-illustration-cartoon-minimal-style), used under the Vecteezy Free License
+- MuscleVerse screenshots show a 3D body adapted from [human-muscle-rig](https://github.com/robin38n/human-muscle-rig) © 2026 Robin Neubauer and [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/) © The Database Center for Life Science, both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), reshaped and recolored

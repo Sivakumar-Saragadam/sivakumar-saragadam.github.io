@@ -17,12 +17,17 @@ export const projects = [
     what: 'A location-based community and discovery app for finding events nearby. I built both the app and its backend.', stack: ['Flutter', 'Dart', 'Python', 'FastAPI', 'REST APIs', 'PostgreSQL', 'Supabase'],
     lead: "I'm the only developer on both the Flutter app and its FastAPI backend.",
     points: [['Events nearby', 'Location-based discovery of what is happening around you.'], ['Communities', 'Find nearby communities as well as events.'], ['iOS and Android', 'One Flutter and Dart codebase for both platforms.'], ['Backend and database', 'REST APIs in Python and FastAPI, with PostgreSQL and Supabase for data.'], ['Secure accounts', 'Authentication and authorization handled by its own backend.']],
-    links: [], soon: 'Store links coming soon' },
+    links: [['App Store', 'https://apps.apple.com/in/app/vybe-nearby/id6847195902']] },
   { id: 'sk-expense-tracker', name: 'SK Expense Tracker', logo: 'assets/apps/expense-logo.webp', shots: shots('expense', [4, 3, 5]), bg: ['#06304f', '#17709f'],
     what: 'Income, expenses, budgets and reports across multiple accounts. No sign-in, and your data stays on your device.', stack: ['Flutter', 'Dart'],
     lead: 'A privacy-focused finance app that I designed, built and released on my own.',
     points: [['Income and expenses', 'Record and organise everyday transactions by category.'], ['Multiple accounts', 'Manage transactions across several accounts in one place.'], ['Reports and charts', 'See spending patterns by period and category.'], ['Private by design', 'There is no sign-in, and all data is stored on the device.']],
     links: [['App Store', 'https://apps.apple.com/in/app/sk-expense-tracker/id6836480767']] },
+  { id: 'muscleverse', name: 'MuscleVerse', logo: 'assets/apps/muscleverse-logo.webp', shots: shots('muscleverse', [1, 2, 3, 4, 5]), bg: ['#3b1016', '#c04a45'],
+    what: 'A website with a 3D body you can turn, zoom and click to explore muscles, find exercises and work out daily calories.', stack: ['JavaScript', 'Three.js', 'WebGL', 'HTML', 'CSS', 'Vite'],
+    lead: 'An interactive 3D fitness website that runs in the browser on phones and computers, with nothing to install.',
+    points: [['3D muscle explorer', 'Turn and zoom a male or female body, then pick any of 17 muscles to see what it does.'], ['Exercise library', 'Search 890+ exercises and filter them by equipment and level.'], ['Watch the movement', 'See exercises performed by the 3D body, with written steps alongside.'], ['Calorie calculator', 'Estimate your daily calories. What you type is not saved or sent anywhere.'], ['Open-source anatomy', 'The body is adapted from human-muscle-rig by Robin Neubauer and BodyParts3D by The Database Center for Life Science, under CC BY 4.0.']],
+    links: [['Visit website', 'https://sivakumar-saragadam.github.io/MuscleVerse/']] },
 ];
 
 // [name, icon from skill-icons.js, colour, optional second colour for a gradient]. 'ink' follows the theme (black or white).
